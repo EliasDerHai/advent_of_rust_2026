@@ -16,7 +16,7 @@ fn dist(from: char, to: char) -> u32 {
     if from < to { to - from } else { to + 6 - from }
 }
 
-fn pos(c: char) -> u32 {
+pub fn pos(c: char) -> u32 {
     match c {
         'r' => 0,
         'o' => 1,
