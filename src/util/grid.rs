@@ -101,6 +101,11 @@ impl<T> Grid<T> {
         self.map.get(p)
     }
 
+    pub fn get_x_y(&self, x: u32, y: u32) -> Option<&T> {
+        let p = Point::new(x as i32, y as i32);
+        self.map.get(&p)
+    }
+
     pub fn set(&mut self, p: Point, value: T) {
         self.map.insert(p, value);
     }
