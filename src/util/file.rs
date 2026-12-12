@@ -16,7 +16,7 @@ pub fn read_chars<P>(filename: P) -> io::Result<impl Iterator<Item=char>>
         P: AsRef<Path>,
 {
     File::open(filename)
-        .map(|f| io::BufReader::new(f))
+        .map(io::BufReader::new)
         .map(|buf_reader| buf_reader.bytes()
             .map(|byte| byte.unwrap() as char))
 }

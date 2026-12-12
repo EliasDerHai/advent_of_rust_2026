@@ -5,6 +5,12 @@ use std::{collections::HashMap, time::Instant};
 
 pub struct TimingLogger(HashMap<String, std::time::Instant>);
 
+impl Default for TimingLogger {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl TimingLogger {
     pub fn new() -> Self {
         TimingLogger(HashMap::new())
