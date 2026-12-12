@@ -117,6 +117,15 @@ impl<T> Grid<T> {
             .filter_map(|(n, c)| c.map(|inner_c| (n, inner_c)))
     }
 
+    pub fn scan(&self) -> impl Iterator<Item = ((Point, &T), (Point, &T))> {
+        self.map.iter().flat_map(|(p1, v1)| {
+            self.map
+                .iter()
+                .filter(|(p2, _)| p2.x > p1.x || p2.y > p1.y)
+                .map(move |(p2, v2)| ((*p1, v1), (*p2, v2)))
+        })
+    }
+
     pub fn map<F, U>(self, mut map_fn: F) -> Grid<U>
     where
         F: FnMut(T) -> U,
