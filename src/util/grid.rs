@@ -117,11 +117,15 @@ impl<T> Grid<T> {
             .filter_map(|(n, c)| c.map(|inner_c| (n, inner_c)))
     }
 
+    pub fn idx(&self, p: &Point) -> u32 {
+        p.x as u32 + p.y as u32 * self.width
+    }
+
     pub fn scan(&self) -> impl Iterator<Item = ((Point, &T), (Point, &T))> {
         self.map.iter().flat_map(|(p1, v1)| {
             self.map
                 .iter()
-                .filter(|(p2, _)| p2.x > p1.x || p2.y > p1.y)
+                .filter(|(p2, _)| self.idx(p1) < self.idx(p2))
                 .map(move |(p2, v2)| ((*p1, v1), (*p2, v2)))
         })
     }

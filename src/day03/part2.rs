@@ -6,27 +6,21 @@ pub fn solve(input: &str) -> u32 {
         _ => None,
     });
 
-    let mut count = 0;
-    let mut found: Vec<[Point; 4]> = Vec::new();
-    grid.scan().for_each(|((p1, _), (p2, _))| {
-        let dx = p2.x - p1.x;
-        let dy = p2.y - p1.y;
+    grid.scan()
+        .filter(|((p1, _), (p2, _))| {
+            let dx = p2.x - p1.x;
+            let dy = p2.y - p1.y;
+            // optimization otherwise we have to devide by 2
+            if dx <= 0 || dy < 0 {
+                return false;
+            }
 
-        let p3 = Point::new(p1.x - dy, p1.y + dx);
-        let p4 = Point::new(p3.x + dx, p3.y + dy);
+            let p3 = Point::new(p1.x - dy, p1.y + dx);
+            let p4 = Point::new(p3.x + dx, p3.y + dy);
 
-        if grid.get(&p3).is_some()
-            && grid.get(&p4).is_some()
-            && !found
-                .iter()
-                .any(|f| f.contains(&p1) && f.contains(&p2) && f.contains(&p3) && f.contains(&p4))
-        {
-            count += 1;
-            found.push([p1, p2, p3, p4]);
-        }
-    });
-
-    count
+            grid.get(&p3).is_some() && grid.get(&p4).is_some()
+        })
+        .count() as u32
 }
 
 #[cfg(test)]
