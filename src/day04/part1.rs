@@ -1,54 +1,30 @@
-use std::{char, collections::HashMap};
+use itertools::Itertools;
 
-pub fn solve(input: &str) -> u32 {
+pub fn solve(input: &str) -> usize {
     input.lines().map(|l| solve_line(l.trim())).sum()
 }
 
-fn solve_line(input: &str) -> u32 {
-    let mut slots = 1;
-
-    loop {
-        if slots >= input.len() {
-            break;
-        }
-        if !can_be_solve_with(slots, input) {
-            slots += 1
-        } else {
-            break;
-        }
-    }
-
-    slots as u32
+fn solve_line(input: &str) -> usize {
+    (1..input.len())
+        .find(|slots| can_be_solve_with(*slots, input))
+        .unwrap_or(input.len())
 }
 
 fn can_be_solve_with(slots: usize, input: &str) -> bool {
-    let mut locked_in: HashMap<usize, char> = HashMap::new();
-
-    for (i, expected) in input.chars().enumerate() {
-        if expected == '?' {
-            continue;
-        }
-        let idx = i % slots;
-        match locked_in.get(&idx) {
-            Some(current) => {
-                if expected != *current {
-                    return false;
-                }
-            }
-            None => {
-                locked_in.insert(idx, expected);
-            }
-        }
-    }
-
-    true
+    (0..slots).all(|slot| {
+        input
+            .chars()
+            .enumerate()
+            .filter(|(i, c)| i % slots == slot && c != &'?')
+            .map(|(_, c)| c)
+            .all_equal()
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::util::file::read_string;
-    use indoc::indoc;
 
     #[test]
     fn solve_day_04() {
@@ -60,32 +36,23 @@ mod tests {
     }
 
     #[test]
-    fn simple() {
-        assert_eq!(3, solve_line("rgbrgbrgbr"));
-        assert_eq!(2, solve_line("rg"));
-        assert_eq!(2, solve_line("rgrgrg"));
-        assert_eq!(6, solve_line("abcdef"));
-        assert_eq!(1, solve_line("aaaaaaaaaa"));
-        assert_eq!(5, solve_line("aaaab"));
-        assert_eq!(1, solve_line("???"));
-        assert_eq!(1, solve_line("??b?????"));
-        assert_eq!(5, solve_line("o??v???y"));
-    }
-
-    #[test]
     fn sample() {
-        let input = indoc! {"
-            rgbrgbrgbr
-            ?rv
-            o??v???y
-            ??bg?v??
-            ??b?????
-            ???
-        "}
-        .trim();
+        let assert =
+            |expected: usize, input: &str| assert_eq!(expected, solve_line(input), "{input}");
 
-        let mapped: Vec<u32> = input.lines().map(|l| solve_line(l.trim())).collect();
-
-        assert_eq!(vec![3, 2, 5, 4, 1, 1], mapped);
+        assert(3, "rgbrgbrgbr");
+        assert(2, "rg");
+        assert(2, "rgrgrg");
+        assert(6, "abcdef");
+        assert(1, "aaaaaaaaaa");
+        assert(5, "aaaab");
+        assert(1, "???");
+        assert(1, "??b?????");
+        assert(5, "o??v???y");
+        assert(2, "?rv");
+        assert(5, "o??v???y");
+        assert(4, "??bg?v??");
+        assert(1, "??b?????");
+        assert(1, "???");
     }
 }
