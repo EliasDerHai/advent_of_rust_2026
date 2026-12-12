@@ -32,7 +32,7 @@ mod tests {
     fn solve_${FOLDER_SNAKE}() {
         let input = read_string("./src/${FOLDER_NAME}/input.txt").unwrap();
 
-        let solution = solve_${FOLDER_SNAKE}_part_01(&input);
+        let solution = solve(&input);
 
 	    // assert_eq!(0, solution);
         println!("{solution}");
@@ -45,7 +45,7 @@ mod tests {
         "}
         .trim();
 
-        assert_eq!(0, solve_${FOLDER_SNAKE}_part_01(input));
+        assert_eq!(0, solve(input));
     }
 }
 EOF
@@ -66,7 +66,7 @@ mod tests {
     fn solve_${FOLDER_SNAKE}() {
         let input = read_string("./src/${FOLDER_NAME}/input.txt").unwrap();
 
-        let solution = solve_${FOLDER_SNAKE}_part_02(&input);
+        let solution = solve(&input);
 
 	    // assert_eq!(0, solution);
         println!("{solution}");
@@ -80,7 +80,7 @@ mod tests {
         "}
         .trim();
 
-        assert_eq!(0, solve_${FOLDER_SNAKE}_part_02(input));
+        assert_eq!(0, solve(input));
     }
 }
 EOF
