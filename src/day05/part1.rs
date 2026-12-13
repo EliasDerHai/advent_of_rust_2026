@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
 #[derive(Clone, Copy, Debug)]
-enum Button {
+pub enum Button {
     Append(u32),
     Multiply(u32),
     Divide(u32),
@@ -11,12 +11,11 @@ enum Button {
 }
 
 impl Button {
-    fn apply(self, curr: u32) -> u32 {
+    pub fn apply(&self, curr: u32) -> u32 {
         match self {
-            Button::Append(value) if curr == 0 => value,
+            Button::Append(value) if curr == 0 => *value,
             Button::Append(value) => {
                 let digits = value.ilog10() + 1;
-                //println!("{value} ({digits}) -> {}", curr * 10u32.pow(digits));
                 curr * 10u32.pow(digits) + value
             }
             Button::Multiply(_) if curr == 0 => 0,
