@@ -15,7 +15,7 @@ pub enum Direction {
     NW,
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Default)]
 pub struct Grid<T> {
     width: u32,
     height: u32,
@@ -107,6 +107,8 @@ impl<T> Grid<T> {
     }
 
     pub fn set(&mut self, p: Point, value: T) {
+        self.width = self.width.max(p.x as u32);
+        self.height = self.height.max(p.y as u32);
         self.map.insert(p, value);
     }
 
