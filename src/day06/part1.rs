@@ -1,7 +1,11 @@
 use std::collections::HashMap;
 
 pub fn solve(input: &str) -> u32 {
-    let mut nodes: HashMap<u32, Vec<u32>> = input
+    find_center(parse(input))
+}
+
+pub fn parse(input: &str) -> HashMap<u32, Vec<u32>> {
+    input
         .lines()
         .map(|line| {
             let (v, b) = line.trim().split_once("-").unwrap();
@@ -18,8 +22,10 @@ pub fn solve(input: &str) -> u32 {
         .fold(HashMap::new(), |mut acc, (a, b)| {
             acc.entry(a).or_default().push(b);
             acc
-        });
+        })
+}
 
+pub fn find_center(mut nodes: HashMap<u32, Vec<u32>>) -> u32 {
     while nodes.len() > 1 {
         let edge: Vec<u32> = nodes
             .iter()
